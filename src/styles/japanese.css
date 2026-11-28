@@ -121,10 +121,8 @@
 
   .j-eyebrow .numeral {
     color: var(--accent);
-    font-family: var(--font-display);
-    font-size: 1.15rem;
-    font-weight: 600;
-    letter-spacing: 0.04em;
+    font-family: var(--font-brush);
+    font-size: 1.3rem;
     line-height: 1;
   }
 
@@ -305,6 +303,48 @@
 
   /* ── Motivos ─────────────────────────────────────────────────────── */
 
+  /* Sello de la casa (hanko): laca con el kanji de marca, torcido −4°.
+     Es adorno: `aria-hidden="true"` y `lang="ja"` en el glifo. */
+  .j-hanko {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.4em;
+    height: 2.4em;
+    border-radius: 18%;
+    background: linear-gradient(145deg, var(--accent), var(--accent-strong));
+    color: var(--accent-ink);
+    font-family: var(--font-brush);
+    font-size: 1rem;
+    line-height: 1;
+    rotate: -4deg;
+    box-shadow:
+      inset 0 0 0 1px color-mix(in srgb, var(--accent-ink) 25%, transparent),
+      0 8px 18px -10px var(--accent-line);
+    user-select: none;
+  }
+
+  .j-hanko-lg {
+    font-size: 1.15rem;
+  }
+
+  /* Texto vertical en español: la espina dorsal del margen. */
+  .j-vertical {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+
+  .j-vertical-rule {
+    width: 1px;
+    flex-grow: 1;
+    background: linear-gradient(var(--hairline-strong), transparent);
+  }
+
   /* Círculo zen (enso) dibujado al revelarse la sección. */
   .j-enso {
     position: absolute;
@@ -418,7 +458,10 @@
 
   /* ── Coreografía ─────────────────────────────────────────────────── */
 
-  /* Las palabras del titular suben por su línea, una detrás de otra. */
+  /* Las palabras del titular suben por su línea, una detrás de otra.
+     El aire entre palabras lo pone CSS: los nodos de texto que son solo
+     espacios entre elementos inline se eliminan tanto en el build
+     (compressHTML) como en el render de dev. */
   .j-word {
     position: relative;
     display: inline-block;
@@ -426,6 +469,10 @@
     padding-bottom: 0.08em;
     margin-bottom: -0.08em;
     vertical-align: top;
+  }
+
+  .j-word + .j-word {
+    margin-inline-start: 0.26em;
   }
 
   .j-word > span {

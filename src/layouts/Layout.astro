@@ -107,11 +107,19 @@ const bloquesSchema = Array.isArray(schema) ? [schemaMarca, ...schema] : [schema
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <!-- Google Fonts: Shippori Mincho (titulares) + Zen Maru Gothic (cuerpo)
-         + JetBrains Mono (códigos) + Material Symbols (iconografía) -->
+         + Yuji Syuku (solo los kanji del sello y los numerales de pincel,
+         cargada por subconjunto: pocos KB) + JetBrains Mono (códigos)
+         + Material Symbols (iconografía) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&family=Shippori+Mincho:wght@500;600;700&family=Zen+Maru+Gothic:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    {/* Yuji Syuku solo para los kanji del sello y los numerales de sección:
+        se pide por subconjunto de texto y cuesta unos pocos KB. */}
+    <link
+      href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&text=%E8%AA%A0%E7%9C%9F%E4%B8%80%E4%BA%8C%E4%B8%89%E5%9B%9B%E4%BA%94%E5%85%AD&display=swap"
       rel="stylesheet"
     />
     <title>{title}</title>

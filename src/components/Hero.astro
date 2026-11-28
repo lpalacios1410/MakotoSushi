@@ -3,9 +3,12 @@
  * Hero principal de la landing.
  *
  * Composición asimétrica sobre papel washi: palabras que suben por su línea,
- * una palabra acentuada con trazo de pincel y el enso detrás de la foto.
+ * una palabra acentuada con trazo de pincel, el enso detrás de la foto y,
+ * en el margen izquierdo (≥xl), una tira vertical con el sello 誠 de la casa.
+ * La foto lleva un único badge (reseñas) — la nota de pedidos va en la
+ * prueba social de la columna de copy.
  */
-import { IMAGEN_PLATO } from '../config';
+import { IMAGEN_PLATO } from "../config";
 ---
 
 <section id="inicio" class="relative isolate overflow-clip">
@@ -14,90 +17,102 @@ import { IMAGEN_PLATO } from '../config';
     <span class="j-sun"></span>
     <span class="j-mist j-mist-1"></span>
     <span class="j-mist j-mist-2"></span>
-    <svg class="j-enso -right-16 top-1/2 -translate-y-1/2 opacity-70" viewBox="0 0 200 200">
-      <path pathLength="1" d="M150 40 C 118 14, 58 18, 34 62 C 12 104, 36 160, 92 170 C 146 180, 184 140, 178 92 C 175 70, 166 56, 156 46"></path>
+    <svg
+      class="j-enso -right-16 top-1/2 -translate-y-1/2 opacity-70"
+      viewBox="0 0 200 200"
+    >
+      <path
+        pathLength="1"
+        d="M150 40 C 118 14, 58 18, 34 62 C 12 104, 36 160, 92 170 C 146 180, 184 140, 178 92 C 175 70, 166 56, 156 46"
+      ></path>
     </svg>
   </div>
 
   <div class="j-container j-section">
+    <!-- Margen izquierdo: espina dorsal vertical (solo escritorio) -->
+    <div
+      class="pointer-events-none absolute top-24 bottom-24 left-5 hidden w-px select-none xl:flex xl:flex-col xl:items-center xl:gap-5"
+      aria-hidden="true"
+    >
+      <span class="j-vertical">Pesca del día · Caracas</span>
+      <span class="j-vertical-rule"></span>
+      <span class="j-hanko">誠</span>
+    </div>
+
     <div class="grid items-center gap-14 lg:grid-cols-12 lg:gap-16">
       <!-- Columna izquierda: copy y CTAs -->
       <div class="flex flex-col items-start gap-6 lg:col-span-6">
-        <div
-          class="j-rise inline-flex items-center gap-2.5 rounded-full border border-hairline bg-card px-4 py-2"
-        >
-          <span class="h-2 w-2 rounded-full bg-accent" aria-hidden="true"></span>
-          <span class="font-label-sm text-label-sm uppercase tracking-widest text-ink-2"
-            >Adictos al Verdadero Sabor</span
-          >
-        </div>
-
         <h1 class="font-headline-xl text-headline-xl-mobile leading-tight tracking-tight text-on-surface md:text-headline-xl">
-          <span class="j-word" style="--i:0"><span>Adictos</span></span>
-          <span class="j-word" style="--i:1"><span>al</span></span>
-          <span class="j-word" style="--i:2"><span>Verdadero</span></span>
-          <span class="j-word" style="--i:3"><span>Sabor</span></span>
+          {/* El aire entre palabras lo pone CSS (`.j-word + .j-word` en
+              japanese.css). No puede ir como espacios en el HTML: tanto la
+              minificación de Astro (compressHTML) como el render de dev
+              eliminan los espacios entre elementos inline. */}
+          <span class="j-word" style="--i:0">
+            <span>Adictos</span>
+          </span>
+          <span class="j-word" style="--i:1">
+            <span>al</span>
+          </span>
+          <span class="j-word" style="--i:2">
+            <span>Verdadero</span>
+          </span>
+          <span class="j-word" style="--i:3">
+            <span>Sabor</span>
+          </span>
           <span class="j-word j-word-accent" style="--i:4">
             <span>Japonés</span>
-            <svg class="j-brush" viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true">
+            <svg
+              class="j-brush"
+              viewBox="0 0 200 20"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
               <path d="M3 13 C 40 6, 90 5, 130 9 S 185 14, 197 8"></path>
             </svg>
           </span>
         </h1>
 
         <p class="j-rise j-rise-1 max-w-xl text-body-lg text-ink-2">
-          Sushi de autor, pesca del día fresca y combinaciones artesanales
-          llevadas a tu mesa o a la comodidad de tu hogar. Pasión en barra por <strong
-            class="font-semibold text-on-surface">Makoto Sushi</strong
-          > y la energía urbana de
+          Sushi de autor sobre pesca del día: el sabor que une, la frescura que
+          atrapa. En barra, para recoger o directo a tu puerta por{" "}
+          <strong class="font-semibold text-on-surface">Makoto Sushi</strong>{" "}
+          y la energía urbana de{" "}
           <strong class="font-semibold text-on-surface">Letsgo Sushi</strong>.
         </p>
 
         <div class="j-rise j-rise-2 flex w-full flex-wrap items-center gap-4 pt-2 sm:w-auto">
           <a class="j-btn j-btn-accent" href="/menu/">
-            <span class="material-symbols-outlined" aria-hidden="true"
-              >restaurant_menu</span
-            >
+            <span class="material-symbols-outlined" aria-hidden="true">
+              restaurant_menu
+            </span>
             Explorar Catálogo Completo
           </a>
           <a class="j-btn j-btn-line" href="/sedes/">
-            <span class="material-symbols-outlined" aria-hidden="true">storefront</span>
+            <span class="material-symbols-outlined" aria-hidden="true">
+              storefront
+            </span>
             Visitar Nuestras Sedes
           </a>
         </div>
 
-        <!-- Prueba social -->
-        <div class="j-rise j-rise-3 flex w-full items-center gap-6 border-t border-hairline pt-4">
-          <div class="flex -space-x-2">
-            <div
-              class="flex h-8 w-8 items-center justify-center rounded-full border border-hairline bg-card text-[10px] font-bold text-accent"
-            >
-              MS
-            </div>
-            <div
-              class="flex h-8 w-8 items-center justify-center rounded-full border border-hairline bg-paper-deep text-[10px] font-bold text-gold"
-            >
-              LS
-            </div>
-            <div
-              class="flex h-8 w-8 items-center justify-center rounded-full border border-hairline bg-accent-soft text-[10px] font-bold text-accent-strong"
-            >
-              +5k
-            </div>
-          </div>
+        <!-- Prueba social: los pedidos; la nota de reseñas vive en el badge de la foto -->
+        <div class="j-rise j-rise-3 flex w-full items-center gap-4 border-t border-hairline pt-4">
+          <span
+            class="material-symbols-outlined text-lg text-ink-3"
+            aria-hidden="true"
+          >moped</span>
           <p class="text-body-sm text-ink-2">
-            Más de <span class="font-semibold text-on-surface">12,000 pedidos</span
-            > entregados con excelencia gastronómica.
+            Más de{" "}
+            <span class="font-semibold text-on-surface">12.000 pedidos</span>{" "}
+            entregados en Caracas.
           </p>
         </div>
       </div>
 
-      <!-- Columna derecha: plato destacado con badges -->
+      <!-- Columna derecha: plato destacado con badge -->
       <div class="j-float lg:col-span-6">
         <figure class="group relative mx-auto max-w-lg lg:max-w-none">
-          <div
-            class="relative overflow-hidden rounded-[22px] border border-hairline bg-card shadow-[0_0_0_8px_var(--halo),var(--shadow-lift)]"
-          >
+          <div class="relative overflow-hidden rounded-[22px] border border-hairline bg-card shadow-[0_0_0_8px_var(--halo),var(--shadow-lift)]">
             <img
               src={IMAGEN_PLATO}
               alt="Sushi de autor y rolls Makoto Sushi"
@@ -109,13 +124,11 @@ import { IMAGEN_PLATO } from '../config';
               fetchpriority="high"
             />
             <div class="absolute inset-0 bg-linear-to-t from-[color-mix(in_srgb,var(--ink)_55%,transparent)] via-transparent to-transparent"></div>
-            <figcaption
-              class="absolute bottom-4 left-4 right-4 flex items-center justify-between rounded-[14px] border border-hairline bg-[color-mix(in_srgb,var(--card)_90%,transparent)] p-4 backdrop-blur-md"
-            >
+            <figcaption class="absolute bottom-4 left-4 right-4 flex items-center justify-between rounded-[14px] border border-hairline bg-[color-mix(in_srgb,var(--card)_90%,transparent)] p-4 backdrop-blur-md">
               <div>
-                <span class="block font-label-sm text-label-sm uppercase tracking-widest text-accent-strong"
-                  >Recomendación del Itamae</span
-                >
+                <span class="block font-label-sm text-label-sm uppercase tracking-widest text-accent-strong">
+                  Recomendación del Itamae
+                </span>
                 <p class="font-headline-sm text-headline-sm text-on-surface">
                   Tabla Degustación de Autor
                 </p>
@@ -124,52 +137,22 @@ import { IMAGEN_PLATO } from '../config';
             </figcaption>
           </div>
 
-          <!-- Badge flotante: reseñas -->
-          <div
-            class="absolute -top-5 left-4 flex items-center gap-3 rounded-[14px] border border-hairline bg-card px-4 py-3 shadow-[var(--shadow-soft)] sm:-left-8"
-          >
+          <!-- Badge flotante: reseñas (cifras reales del perfil de Google) -->
+          <div class="absolute -top-5 left-4 flex items-center gap-3 rounded-[14px] border border-hairline bg-card px-4 py-3 shadow-[var(--shadow-soft)] sm:-left-8">
             <div class="flex h-10 w-10 items-center justify-center rounded-full bg-gold-soft text-gold">
-              <span class="material-symbols-outlined ms-fill text-xl" aria-hidden="true">star</span>
-            </div>
-            <div>
-              <p class="font-label-md text-label-md font-bold text-on-surface">
-                4.9 / 5.0
-              </p>
-              <p class="text-body-sm text-ink-3">
-                +850 reseñas Google
-              </p>
-            </div>
-          </div>
-
-          <!-- Badge flotante: delivery -->
-          <div
-            class="absolute top-1/2 right-4 flex -translate-y-1/2 items-center gap-3 rounded-[14px] border border-hairline bg-card px-4 py-3 shadow-[var(--shadow-soft)] sm:-right-8"
-          >
-            <div class="flex h-10 w-10 items-center justify-center rounded-full bg-accent-soft text-accent-strong">
-              <span class="material-symbols-outlined text-xl" aria-hidden="true"
-                >moped</span
+              <span
+                class="material-symbols-outlined ms-fill text-xl"
+                aria-hidden="true"
               >
+                star
+              </span>
             </div>
             <div>
               <p class="font-label-md text-label-md font-bold text-on-surface">
-                35 min
+                4,1 / 5
               </p>
-              <p class="text-body-sm text-ink-3">
-                Delivery Express
-              </p>
+              <p class="text-body-sm text-ink-3">+460 reseñas Google</p>
             </div>
-          </div>
-
-          <!-- Badge flotante: frescura -->
-          <div
-            class="absolute -bottom-5 right-6 hidden items-center gap-2 rounded-[14px] border border-hairline bg-card px-4 py-2.5 text-ink-2 shadow-[var(--shadow-soft)] sm:flex"
-          >
-            <span class="material-symbols-outlined text-lg text-deep" aria-hidden="true"
-              >verified</span
-            >
-            <span class="font-label-sm text-label-sm font-bold text-on-surface"
-              >100% Fresco y Artesanal</span
-            >
           </div>
         </figure>
       </div>
