@@ -9,10 +9,11 @@
 import { categoriaMenu } from './categoriaMenu';
 import { sede } from './sede';
 import { plato } from './plato';
+import { destacado } from './destacado';
 import { badge } from './badge';
 import { horario } from './horario';
 
 export const schema = {
   name: 'default',
-  types: [categoriaMenu, sede, plato, badge, horario],
+  types: [categoriaMenu, sede, plato, destacado, badge, horario],
 };

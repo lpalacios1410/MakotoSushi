@@ -12,6 +12,13 @@
  *
  * El script es idempotente (createOrReplace con IDs fijos): se puede correr
  * las veces que haga falta sin duplicar documentos.
+ *
+ * ⚠️  IMPORTANTE: `createOrReplace` SOBRESCRIBE el documento completo. Si el
+ * personal ya subió fotos desde el Studio, este script las borra. Úsalo solo
+ * para la carga inicial o para sincronizar los JSON locales de respaldo.
+ *
+ * Las fotos se suben como assets de Sanity (no como URL externa) para que
+ * queden alojadas en el CDN de Sanity y nunca se rompan.
  */
 import { createRequire } from 'node:module';
 import { readFileSync, readdirSync } from 'node:fs';
@@ -57,6 +64,31 @@ function leerJson(ruta) {
   return JSON.parse(readFileSync(ruta, 'utf8'));
 }
 
+/**
+ * Sube una imagen (URL externa) a Sanity y devuelve la referencia del asset.
+ * Si la URL no responde, se omite la imagen en vez de romper la siembra.
+ */
+async function subirImagen(url, nombreArchivo) {
+  if (!url) return undefined;
+  try {
+    const respuesta = await fetch(url);
+    if (!respuesta.ok) {
+      console.warn(`  ⚠ Foto no disponible (${respuesta.status}), se omite: ${url.slice(-40)}`);
+      return undefined;
+    }
+    const bytes = Buffer.from(await respuesta.arrayBuffer());
+    const tipo = respuesta.headers.get('content-type') ?? 'image/jpeg';
+    const asset = await cliente.assets.upload('image', bytes, {
+      filename: nombreArchivo,
+      contentType: tipo,
+    });
+    return { _type: 'image', asset: { _ref: asset._id } };
+  } catch (error) {
+    console.warn(`  ⚠ No se pudo subir la foto, se omite: ${error.message}`);
+    return undefined;
+  }
+}
+
 /** Categorías del menú: los "items" pasan tal cual (misma forma). */
 function documentosMenu() {
   const carpeta = join(RAIZ, 'src/content/menu');
@@ -80,6 +112,24 @@ function documentosMenu() {
         })),
       };
     });
+}
+
+/** Platos destacados de la portada: cada JSON es un documento `destacado`. */
+async function documentosDestacados() {
+  const carpeta = join(RAIZ, 'src/content/destacados');
+  const documentos = [];
+  for (const archivo of readdirSync(carpeta).filter((a) => a.endsWith('.json'))) {
+    const datos = leerJson(join(carpeta, archivo));
+    const { imagen, ...resto } = datos;
+    const asset = await subirImagen(imagen, `${datos.id}.jpg`);
+    documentos.push({
+      _id: `destacado-${datos.id}`,
+      _type: 'destacado',
+      ...resto,
+      ...(asset ? { imagen: asset } : {}),
+    });
+  }
+  return documentos;
 }
 
 /** Sedes: los bloques de horario necesitan _key para el array de Sanity. */
@@ -113,8 +163,14 @@ function documentosSedes() {
 }
 
 /* ── Siembra ── */
-const documentos = [...documentosMenu(), ...documentosSedes()];
-console.log(`Subiendo ${documentos.length} documentos a Sanity (${projectId}/${dataset})...`);
+console.log('Subiendo contenido a Sanity (', projectId, '/', dataset, ')...');
+
+const documentos = [
+  ...documentosMenu(),
+  ...(await documentosDestacados()),
+  ...documentosSedes(),
+];
+console.log(`  ${documentos.length} documentos en total`);
 
 for (const documento of documentos) {
   await cliente.createOrReplace(documento);

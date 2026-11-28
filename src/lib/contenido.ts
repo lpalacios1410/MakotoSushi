@@ -12,8 +12,8 @@
  */
 import { createClient } from '@sanity/client';
 import { getCollection } from 'astro:content';
-import { esquemaCategoria, esquemaSede } from './esquemas';
-import type { EntradaMenu, EntradaSede } from './tipos';
+import { esquemaCategoria, esquemaSede, esquemaDestacado } from './esquemas';
+import type { EntradaMenu, EntradaSede, Destacado } from './tipos';
 
 /* ── Configuración de entorno ────────────────────────────── */
 
@@ -50,7 +50,7 @@ const consultaMenu = /* groq */ `
     _id,
     "id": identificador.current,
     titulo, grupo, descripcion, orden,
-    items[]{ id, nombre, descripcion, precio, badge, imagen }
+    items[]{ id, nombre, descripcion, precio, badge, "imagen": imagen.asset->url }
   }
 `;
 
@@ -61,6 +61,14 @@ const consultaSedes = /* groq */ `
     nombre, ciudad, orden, modalidades,
     horarios[]{ dias, apertura, cierre },
     direccion, centroComercial, local, comoLlegar, whatsapp
+  }
+`;
+
+const consultaDestacados = /* groq */ `
+  *[_type == "destacado"] | order(orden asc) {
+    _id,
+    id, nombre, descripcion, precio, badge, orden,
+    "imagen": imagen.asset->url
   }
 `;
 
@@ -174,4 +182,48 @@ let cacheSedes: Promise<EntradaSede[]> | undefined;
 export function obtenerSedes(): Promise<EntradaSede[]> {
   cacheSedes ??= sanityActivo ? sedesDesdeSanity() : sedesDesdeJson();
   return cacheSedes;
+}
+
+/* ── Destacados (portada) ─────────────────────────────────── */
+
+/** Destacados desde el JSON local, ya ordenados. */
+async function destacadosDesdeJson(): Promise<Destacado[]> {
+  const entradas = await getCollection('destacados');
+  return (entradas as unknown as Array<{ id: string; data: Destacado }>)
+    .sort((a, b) => a.data.orden - b.data.orden)
+    .map((entrada) => entrada.data);
+}
+
+/** Destacados desde Sanity, ya ordenados y validados. */
+async function destacadosDesdeSanity(): Promise<Destacado[]> {
+  const documentos = await clienteSanity().fetch<
+    Array<Record<string, unknown>>
+  >(consultaDestacados);
+
+  return documentos
+    .map((doc) => {
+      const bruto = {
+        id: doc.id,
+        nombre: doc.nombre,
+        descripcion: doc.descripcion,
+        precio: doc.precio,
+        badge:
+          doc.badge && typeof doc.badge === 'object'
+            ? (doc.badge as { texto: string; tipo: string })
+            : undefined,
+        imagen: (doc.imagen as string | undefined) || undefined,
+        orden: doc.orden,
+      };
+
+      return validarEsquema(esquemaDestacado, bruto, `destacado: ${String(doc.nombre)}`);
+    })
+    .sort((a, b) => a.orden - b.orden);
+}
+
+let cacheDestacados: Promise<Destacado[]> | undefined;
+
+/** Destacados de la portada (Sanity si está configurado; JSON local si no). */
+export function obtenerDestacados(): Promise<Destacado[]> {
+  cacheDestacados ??= sanityActivo ? destacadosDesdeSanity() : destacadosDesdeJson();
+  return cacheDestacados;
 }

@@ -13,7 +13,8 @@
     "astro": "astro",
     "studio": "cd sanity && sanity dev",
     "studio:deploy": "cd sanity && sanity deploy",
-    "sembrar:sanity": "node scripts/sembrar-sanity.mjs"
+    "sembrar:sanity": "node scripts/sembrar-sanity.mjs",
+    "respaldo:sanity": "node scripts/respaldo-sanity.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",

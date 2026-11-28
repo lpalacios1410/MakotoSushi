@@ -11,6 +11,7 @@
 import { defineConfig } from 'sanity';
 import { structureTool } from 'sanity/structure';
 import { schema } from './schemas';
+import { accionProtegida, ACCIONES_PROTEGIDAS } from './acciones/proteger-borrado';
 
 const projectId =
   process.env.SANITY_STUDIO_PROJECT_ID ?? process.env.SANITY_PROJECT_ID;
@@ -32,4 +33,17 @@ export default defineConfig({
   dataset,
   plugins: [structureTool()],
   schema,
+  document: {
+    /**
+     * Oculta "Eliminar" y "Despublicar" a quien no sea administrador del
+     * proyecto. Así el personal puede crear y editar platos, subir fotos y
+     * publicar, pero no borrar el menú por error.
+     */
+    actions: (prev) =>
+      prev.map((accion) =>
+        ACCIONES_PROTEGIDAS.includes(accion.action as (typeof ACCIONES_PROTEGIDAS)[number])
+          ? accionProtegida(accion)
+          : accion,
+      ),
+  },
 });

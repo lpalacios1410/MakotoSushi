@@ -65,6 +65,21 @@ export interface EntradaMenu {
   data: CategoriaMenu;
 }
 
+/**
+ * Plato destacado de la portada (documento `destacado` en Sanity).
+ * El personal lo edita desde el Studio; aparece en la grilla de la home.
+ */
+export interface Destacado {
+  id: string;
+  nombre: string;
+  descripcion: string;
+  precio: number;
+  badge?: { texto: string; tipo: TipoBadge };
+  imagen?: string;
+  /** Posición en la grilla de la portada (1 = primero) */
+  orden: number;
+}
+
 export interface EntradaSede {
   id: string;
   data: Sede;

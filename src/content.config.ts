@@ -1,6 +1,6 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
-import { esquemaCategoria, esquemaSede } from './lib/esquemas';
+import { esquemaCategoria, esquemaSede, esquemaDestacado } from './lib/esquemas';
 
 /**
  * Categorías del menú con sus platos (fuente: página actual de Google Sites).
@@ -23,4 +23,15 @@ const sedes = defineCollection({
   schema: esquemaSede,
 });
 
-export const collections = { menu, sedes };
+/**
+ * Platos destacados de la portada (grilla "Nuestro Catálogo Exclusivo" de la home).
+ *
+ * Respaldo local: cuando el CMS está configurado, estos documentos de Sanity
+ * (`_type == "destacado"`) toman su lugar (ver src/lib/contenido.ts).
+ */
+const destacados = defineCollection({
+  loader: glob({ pattern: '**/*.json', base: './src/content/destacados' }),
+  schema: esquemaDestacado,
+});
+
+export const collections = { menu, sedes, destacados };
