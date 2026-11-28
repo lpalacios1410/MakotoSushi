@@ -19,6 +19,11 @@ export const esquemaPlatillo = z.object({
   /** Referencia de precio en dólares (REF.) */
   precio: z.number().nonnegative(),
   badge: z.object({ texto: z.string(), tipo: z.enum(TIPOS_BADGE) }).optional(),
+  /**
+   * URL de la foto del plato.
+   * En Sanity la imagen es un asset: la capa de contenido (`contenido.ts`)
+   * la resuelve a su URL del CDN y la guarda como string, igual que aquí.
+   */
   imagen: z.url().optional(),
 });
 
@@ -31,6 +36,21 @@ export const esquemaCategoria = z.object({
   /** Orden de aparición en listados */
   orden: z.number(),
   items: z.array(esquemaPlatillo),
+});
+
+/**
+ * Un plato destacado de la portada (documento `destacado` en Sanity).
+ * Tiene la misma forma que un plato, más su posición en la grilla de la home.
+ */
+export const esquemaDestacado = z.object({
+  id: z.string(),
+  nombre: z.string(),
+  descripcion: z.string(),
+  precio: z.number().nonnegative(),
+  badge: z.object({ texto: z.string(), tipo: z.enum(TIPOS_BADGE) }).optional(),
+  imagen: z.url().optional(),
+  /** Posición en la grilla de la portada (1 = primero) */
+  orden: z.number(),
 });
 
 /** Bloque de horario de una sede. */
