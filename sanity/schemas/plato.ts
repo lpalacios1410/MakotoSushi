@@ -47,16 +47,27 @@ export const plato = defineType({
     }),
     defineField({
       name: 'imagen',
-      title: 'Foto (URL, opcional)',
-      type: 'url',
-      description: 'Enlace a una foto del plato. La mayoría de los platos no lleva foto.',
+      title: 'Foto del plato',
+      type: 'image',
+      description:
+        'Arrastra la foto desde tu computador. Se sube a Sanity y queda alojada (nunca se rompe el enlace). Si la dejas vacía se muestra un ícono de plato.',
+      options: { hotspot: true },
+      fields: [
+        defineField({
+          name: 'alt',
+          title: 'Texto alternativo (opcional)',
+          type: 'string',
+          description: 'Describe la foto para lectores de pantalla. Ej.: "Roll de salmón sobre arroz".',
+        }),
+      ],
     }),
   ],
   preview: {
-    select: { titulo: 'nombre', precio: 'precio' },
-    prepare: ({ titulo, precio }) => ({
+    select: { titulo: 'nombre', precio: 'precio', imagen: 'imagen' },
+    prepare: ({ titulo, precio, imagen }) => ({
       title: titulo ?? 'Plato',
       subtitle: precio != null ? `$${precio}` : 'sin precio',
+      media: imagen,
     }),
   },
 });
