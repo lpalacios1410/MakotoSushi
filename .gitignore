@@ -27,3 +27,6 @@ sanity/schema.local.json
 
 # Config local del MCP de Sanity (definida en ~/.config/opencode)
 mcp.json
+
+# Copias automáticas de respaldo del CMS (pnpm respaldo:sanity)
+src/content/para-respaldo/
