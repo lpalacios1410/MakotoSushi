@@ -23,7 +23,18 @@ function valorEntorno(nombre: string): string | undefined {
   return import.meta.env[nombre] ?? process.env[nombre];
 }
 
-const SANITY_PROYECTO = valorEntorno('SANITY_PROJECT_ID');
+/**
+ * Proyecto y dataset de Sanity.
+ *
+ * Llevan valor por defecto porque NO son secretos: el dataset es público y el
+ * project ID ya aparece en las URLs del CDN de las imágenes (`cdn.sanity.io/
+ * images/<projectId>/...`). Así el build lee siempre del CMS sin depender de
+ * que el hosting tenga configuradas las variables de entorno.
+ *
+ * El token de lectura sí es un secreto y solo se usa si está definido: hace
+ * falta únicamente si el dataset fuera privado.
+ */
+const SANITY_PROYECTO = valorEntorno('SANITY_PROJECT_ID') ?? '80jdsjo6';
 const SANITY_DATASET = valorEntorno('SANITY_DATASET') ?? 'production';
 const SANITY_TOKEN_LECTURA = valorEntorno('SANITY_API_READ_TOKEN');
 
