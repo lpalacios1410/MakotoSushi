@@ -1,0 +1,12 @@
+{
+    "id":  "salmon-tataki-nigiri",
+    "nombre":  "SalmÃ³n Tataki Nigiri (4 uds)",
+    "descripcion":  "LÃ¡minas de salmÃ³n sellado al soplete con gotas de aceite de sÃ©samo virgen, cebollÃ­n fino y toque de togarashi.",
+    "precio":  11,
+    "badge":  {
+                  "texto":  "Flameado",
+                  "tipo":  "flameado"
+              },
+    "orden":  6,
+    "imagen":  "https://lh3.googleusercontent.com/aida-public/AB6AXuBD6j7nxakCWovHObt508DhNazxoIiyHtf8wEDhRaBTMJWSJ4FgGN6epvIIfsUfrcyGgfsvfw8XfTEHBNcUDnk11khKdfn32IoKbrKXwinjPl5FvK1hoQGAtrPlNe7-iVA102TCrjpFpX3qquyadhH7yBO__ptwHZ0ZArdWbXtk0Q_If3EZrb2NSOb3u-JL0Z7tvTEQKjcKBftE5Hr9K77kL26-AANvsLXMJTTPXUDC"
+}

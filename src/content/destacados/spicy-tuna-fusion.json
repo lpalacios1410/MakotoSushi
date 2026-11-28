@@ -1,0 +1,12 @@
+{
+    "id":  "spicy-tuna-fusion",
+    "nombre":  "Spicy Tuna Fusion",
+    "descripcion":  "AtÃºn rojo de corte fino, cebollÃ­n flameado al wok, sÃ©samo bicolor tostado y mayonesa spicy sriracha de autor.",
+    "precio":  11,
+    "badge":  {
+                  "texto":  "Picante Medio",
+                  "tipo":  "picante"
+              },
+    "orden":  3,
+    "imagen":  "https://lh3.googleusercontent.com/aida-public/AB6AXuD8V3Y5VYkVpyk-d1np2OGAuDRfC3g_hQKxoPNqhgHhMzK3eHaJBQLSNNCbFRWEH1jW7cvSnTZVyUCWhrS65Bm2Chb9kJ-_KBUEFfp1IYe2JQlDvmlkCN9HvzxIh_sLOqDfiV3ZybPxR4xKHL57SRWeC0uBltmIVZb57u3gF9wfGqrrDKGDSUT8vf4XIF9nBODW9azcLLVjdXVDTP7jtkg31Uf6bkC2L0DHH3dqtSZU"
+}

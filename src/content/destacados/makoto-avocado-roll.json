@@ -1,0 +1,12 @@
+{
+    "id":  "makoto-avocado-roll",
+    "nombre":  "Makoto Avocado Roll",
+    "descripcion":  "SalmÃ³n fresco, queso crema artesanal, palta Hass madura y topping de salsa agridulce crocante con papas hilo.",
+    "precio":  10,
+    "badge":  {
+                  "texto":  "Estrella de la Casa",
+                  "tipo":  "oro"
+              },
+    "orden":  1,
+    "imagen":  "https://lh3.googleusercontent.com/aida-public/AB6AXuDwXrb3oVtw-pOmOqjtAUSQzDZfHE0AS6mnJrvF6IeK_l5NEDhYx5qQxKp1H0gCdHtrAnL_KT71QPKN3WDaubK8wkLW6xBZeDEZhQpZ0EivgRQasrRVctp_ZnpQpeWbR2p_LwMM-0hcSjDtkSxuC0SYw_y91PWVu5WBOIZeJPUgMoaRbm6Y9fxJ0d-quNuMgyKfNN8fq6YhYpjt-Dxjn-1EVSr9GGClBH-pY-rO_v4EI-RTww_fesvTGQ"
+}
