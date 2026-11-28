@@ -51,6 +51,8 @@
   --font-display: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
   --font-body: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", ui-rounded, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  /* Pincel: solo el sello de la casa y los numerales de sección (adorno). */
+  --font-brush: "Yuji Syuku", "Hiragino Mincho ProN", serif;
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
@@ -200,6 +202,8 @@
   --font-display: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
   --font-body: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", ui-rounded, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  /* Pincel: solo el sello de la casa y los numerales de sección (adorno). */
+  --font-brush: "Yuji Syuku", "Hiragino Mincho ProN", serif;
   --font-headline-xl: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
   --font-headline-xl-mobile: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
   --font-headline-lg: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;

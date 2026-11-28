@@ -24,14 +24,18 @@ const enlaces = [
         <div class="h-16 w-16 overflow-hidden rounded-full border border-hairline bg-card p-1">
           <img src={LOGO_URL} alt={`Logo oficial de ${MARCA.nombreCompleto}`} class="h-full w-full object-contain" width="64" height="64" loading="lazy" decoding="async" />
         </div>
-        <!-- Sello decorativo (sin texto) -->
-        <span
-          class="absolute -right-2 -bottom-2 h-7 w-7 rotate-[-4deg] rounded-[18%] border-2 border-accent bg-accent-soft"
-          aria-hidden="true"></span>
+        <!-- Sello de la casa: 誠 (Makoto, "sinceridad"). Adorno decorativo. -->
+        <span class="j-hanko j-hanko-lg absolute -right-3 -bottom-2" aria-hidden="true" lang="ja">誠</span>
       </div>
       <span class="font-headline-md text-headline-md font-semibold tracking-wide text-on-surface">LETSGO SUSHI</span>
       <p class="max-w-md text-body-sm text-ink-2">
         Makoto Sushi Bar &amp; Delivery. Alta gastronomía japonesa y cocina urbana contemporánea.
+      </p>
+      <p class="max-w-md text-body-sm text-ink-3">
+        <span lang="ja" aria-hidden="true">誠</span>
+        {" "}Makoto significa{" "}
+        <em class="font-display font-semibold not-italic text-on-surface">sinceridad</em>
+        {" "}en japonés: no hay atajos en nuestra barra ni en tu pedido.
       </p>
     </div>
 

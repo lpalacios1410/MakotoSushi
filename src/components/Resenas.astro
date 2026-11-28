@@ -1,6 +1,9 @@
 ---
 /**
  * Sección de reseñas de clientes (prueba social).
+ *
+ * Reseñas reales de Google (sede Chacao, C. Cecilio Acosta), reproducidas
+ * casi textualmente. No inventar ni redondear cifras: el local tiene 4,1 / 5.
  */
 import SectionEyebrow from './SectionEyebrow.astro';
 
@@ -8,28 +11,28 @@ const resenas = [
   {
     estrellas: 5,
     texto:
-      '"El Makoto Avocado Roll es de otro planeta. La palta estaba mantecosa y el salmón fresquísimo. Llegó en menos de 30 minutos a mi departamento."',
-    iniciales: 'CM',
-    nombre: 'Camila Morales',
-    detalle: 'Cliente frecuente delivery',
+      '"Excelente servicio, la comida divina y la presentación como debe ser. Un local perfecto para compartir ahí mismo o llevar a casa."',
+    iniciales: 'RR',
+    nombre: 'Roberto Rodríguez',
+    detalle: 'Reseña de Google · oct. 2026',
     clasesIniciales: 'text-accent-strong',
   },
   {
     estrellas: 5,
     texto:
-      '"Ver la preparación en la barra en vivo te da una seguridad total. La atención de los chicos en Makoto Sushi es impecable y los rolls son gigantes."',
-    iniciales: 'FR',
-    nombre: 'Felipe Rivas',
-    detalle: 'Visita en barra local',
+      '"Pedí por delivery. El sushi era de tamaño normal, ni muy grande ni muy pequeño. Todo estaba delicioso y fresco."',
+    iniciales: 'DS',
+    nombre: 'Dmitrii S',
+    detalle: 'Reseña de Google · oct. 2026',
     clasesIniciales: 'text-deep',
   },
   {
     estrellas: 5,
     texto:
-      '"Aprovechamos el 2x1 de los martes y la calidad nunca baja. Los hot rolls llegan calientes y crocantes, no aceitosos. 10 de 10."',
-    iniciales: 'VS',
-    nombre: 'Valentina Silva',
-    detalle: 'Pedido online',
+      '"Se hizo un cambio de ambiente bastante agradable, hilo musical muy bueno, atención al cliente bastante buena y presentación en plato muy buena."',
+    iniciales: 'JT',
+    nombre: 'Javier Tovar',
+    detalle: 'Reseña de Google · sep. 2026',
     clasesIniciales: 'text-ink-2',
   },
 ];
@@ -39,12 +42,12 @@ const resenas = [
   <div class="j-container j-section">
     <!-- Encabezado -->
     <div class="j-head center">
-      <SectionEyebrow numeral="04" etiqueta="Comunidad Letsgo" centro />
+      <SectionEyebrow numeral="三" etiqueta="Comunidad Letsgo" centro />
       <h2 class="font-headline-lg text-headline-lg-mobile text-on-surface md:text-headline-lg">
         Lo que Dicen <span class="text-accent">Nuestros Clientes</span>
       </h2>
       <p class="lede">
-        La fidelidad de nuestros comensales es nuestra mejor carta de presentación.
+        Opiniones reales que nuestros comensales han dejado en Google, tal cual.
       </p>
     </div>
 

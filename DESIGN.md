@@ -18,8 +18,20 @@ La base viene de la skill [`japanese-ui`](https://github.com/elrincondeldev/skil
 | **Fukinsei (不均整)** | Composiciones asimétricas, detalles torcidos (el sello del footer va a −4°). |
 | **Wabi-sabi (侘寂)** | Grano de papel, trazos de pincel, un enso que nunca se cierra del todo. |
 
-> El contenido del sitio está en español (para clientes en Venezuela): **no se
-> usan caracteres japoneses** ni fuente de pincel. Los adornos son solo visuales.
+> El contenido del sitio está en español (para clientes en Venezuela). Se
+> introducen **dos kanji como adorno de marca**, siempre `aria-hidden` y con
+> `lang="ja"`: **誠** (*makoto*, "sinceridad") en el sello de la casa, y los
+> numerales de pincel **一 二 三** en los eyebrows de sección. Todo el texto
+> real sigue en español y la fuente de pincel (`Yuji Syuku`) se carga por
+> subconjunto de glifos (unos pocos KB).
+
+## El sello de la casa
+
+La identidad de marca gira alrededor de un hecho propio: *Makoto (誠)
+significa "sinceridad"*. Ese es el sello (`.j-hanko`): laca vermellón torcida
+−4°, presente en el margen vertical del Hero y junto al logo del Footer, con
+su micro-historia escrita debajo. Ningún otro sitio de sushi en Caracas
+puede firmar con este sello.
 
 ## Roles de color
 
@@ -65,6 +77,7 @@ Ambas paletas pasan todos los pares (texto ≥ 4.5:1, acentos ≥ 3:1).
 | --- | --- | --- |
 | Títulos | **Shippori Mincho** (serif) | `font-headline-*` |
 | Cuerpo | **Zen Maru Gothic** (redondeada) | `font-body-*`, `font-label-*` |
+| Pincel (adornos) | **Yuji Syuku**, por subconjunto de glifos | `.j-hanko`, numerales de eyebrow |
 | Códigos | JetBrains Mono | `font-mono` |
 
 Las escalas son fluidas (`clamp()`), así que no hay saltos entre móvil y
@@ -92,6 +105,8 @@ utilidad pueda sobrescribirlos):
 
 | Clase | Motivo |
 | --- | --- |
+| `.j-hanko` / `.j-hanko-lg` | Sello de la casa: laca con el kanji 誠, torcido −4°. |
+| `.j-vertical` / `.j-vertical-rule` | Texto vertical en español (margen del Hero). |
 | `.j-enso` | Círculo zen que se dibuja al revelarse la sección. |
 | `.j-brush` | Trazo de pincel bajo la palabra acentuada (SVG). |
 | `.j-sun` / `.j-mist` | Disco solar (luna de noche) y niebla a la deriva. |
