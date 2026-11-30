@@ -1,10 +1,10 @@
 {
     "id":  "crispy-ebi-roll",
     "nombre":  "Crispy Ebi Roll",
-    "descripcion":  "Langostino furai crocante, palta, ciboulette, cobertura de papas hilo crujientes y baÃ±o en salsa teriyaki casera.",
+    "descripcion":  "Langostino furai crocante, palta, ciboulette, cobertura de papas hilo crujientes y baño en salsa teriyaki casera.",
     "precio":  10,
     "badge":  {
-                  "texto":  "MÃ¡s Pedido",
+                  "texto":  "Más Pedido",
                   "tipo":  "fuego"
               },
     "orden":  2
