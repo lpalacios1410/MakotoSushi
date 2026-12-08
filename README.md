@@ -2,6 +2,21 @@
 
 > **Adictos al Verdadero Sabor Japonés.** Sitio web de presentación y pedidos para Makoto Sushi / Letsgo Sushi, una de las mejores barras de sushi de Venezuela, con presencia en múltiples sedes.
 
+## 📸 Capturas de pantalla (móvil)
+
+<table>
+  <tr>
+    <td align="center"><b>Landing — Hero</b><br/><img src="docs/images/Makoto1.jpeg" width="240" alt="Landing de Makoto Sushi: Adictos al Verdadero Sabor Japonés" /></td>
+    <td align="center"><b>Sedes — Listado</b><br/><img src="docs/images/Makoto2.jpeg" width="240" alt="Listado de sedes con horarios, dirección y modalidades" /></td>
+    <td align="center"><b>Sede — Detalle</b><br/><img src="docs/images/Makoto3.jpeg" width="240" alt="Detalle de la sede Chacao con horario y dirección" /></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Carrito — Vacío</b><br/><img src="docs/images/Makoto4.jpeg" width="240" alt="Carrito vacío con llamada a explorar el menú" /></td>
+    <td align="center"><b>Carrito — Pedido</b><br/><img src="docs/images/Makoto6.jpeg" width="240" alt="Carrito con platos añadidos y total del pedido" /></td>
+    <td align="center"><b>Versión anterior (Google Sites)</b><br/><img src="docs/images/OldMakoto.jpeg" width="240" alt="Página anterior en Google Sites: fachada de Makoto Cuisine con horarios" /></td>
+  </tr>
+</table>
+
 ---
 
 ## 📖 ¿De qué va este proyecto?
