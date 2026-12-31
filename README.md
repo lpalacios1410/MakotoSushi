@@ -1,4 +1,4 @@
-# 🥢 Makoto Sushi — Web Oficial
+# 🥢 Makoto Sushi — Web NO Oficial
 
 > **Adictos al Verdadero Sabor Japonés.** Sitio web de presentación y pedidos para Makoto Sushi / Letsgo Sushi, una de las mejores barras de sushi de Venezuela, con presencia en múltiples sedes.
 
