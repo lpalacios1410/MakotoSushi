@@ -1,4 +1,6 @@
-# 🥢 Makoto Sushi — Web Oficial
+# 🥢 Makoto Sushi — Propuesta web independiente
+
+> ⚠️ **Proyecto no oficial.** Propuesta creada por iniciativa propia por [Luis Palacios](https://github.com/lpalacios1410). No está encargada, aprobada ni gestionada por Makoto Sushi / Letsgo Sushi. La marca, el logotipo y las imágenes pertenecen a sus titulares.
 
 > **Adictos al Verdadero Sabor Japonés.** Sitio web de presentación y pedidos para Makoto Sushi / Letsgo Sushi, una de las mejores barras de sushi de Venezuela, con presencia en múltiples sedes.
 
@@ -21,7 +23,7 @@
 
 ## 📖 ¿De qué va este proyecto?
 
-Hoy el negocio funciona con una página de Google Sites que envían a los clientes para que vean el menú y decidan qué pedir, cerrando el pedido por WhatsApp. Este proyecto la reemplaza con una web moderna, rápida y operativa:
+Hoy el negocio funciona con una página de Google Sites que envían a los clientes para que vean el menú y decidan qué pedir, cerrando el pedido por WhatsApp. Este proyecto propone una alternativa moderna y rápida:
 
 - **Landing de presentación** de la marca (historia, propuesta de valor, promociones, reseñas).
 - **Catálogo completo del menú** organizado por categorías (Ejecutivo, Entradas, Combos, Poke, Tempurizados, Fríos, Barcos y Tortas, Platos Calientes...).
@@ -171,4 +173,4 @@ pnpm preview    # previsualizar el build de producción
 
 ---
 
-© Makoto Sushi — Letsgo Sushi. Todos los derechos reservados.
+Makoto Sushi y Letsgo Sushi son marcas de sus respectivos titulares. Este repositorio es una propuesta independiente.

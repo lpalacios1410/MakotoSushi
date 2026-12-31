@@ -3,7 +3,7 @@
   "type": "module",
   "version": "0.1.0",
   "private": true,
-  "description": "Web oficial de Makoto Sushi / Letsgo Sushi — landing, catálogo y sedes con pedidos por WhatsApp.",
+  "description": "Propuesta web independiente (no oficial) para Makoto Sushi / Letsgo Sushi — landing, catálogo y sedes con pedidos por WhatsApp.",
   "packageManager": "pnpm@11.21.0",
   "scripts": {
     "dev": "astro dev",
